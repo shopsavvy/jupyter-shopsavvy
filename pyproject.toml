@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyter-shopsavvy"
+version = "0.1.0"
+description = "Jupyter magic commands for ShopSavvy product search and price comparison"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "ipython>=7.0.0",
+    "shopsavvy-sdk>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://shopsavvy.com/integrations/jupyter"
+Repository = "https://github.com/shopsavvy/jupyter-shopsavvy"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jupyter_shopsavvy"]
