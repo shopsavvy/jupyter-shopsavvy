@@ -29,8 +29,10 @@ classifiers = [
 ]
 dependencies = [
     "ipython>=7.0.0",
-    # search_products() first shipped in shopsavvy-sdk 1.0.3.
-    "shopsavvy-sdk>=1.0.3",
+    # 1.4.0 is the first release whose get_price_history() parses the real
+    # /products/offers/history response (product -> offers -> history); older
+    # releases raise a ValidationError on every 200.
+    "shopsavvy-sdk>=1.4.0,<2",
 ]
 
 [project.optional-dependencies]
