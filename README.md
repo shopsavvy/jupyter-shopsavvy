@@ -62,6 +62,18 @@ result = %shopsavvy_search iPhone 16 --json --limit 5
 titles = [p["title"] for p in result["data"]]
 ```
 
+`%shopsavvy_history --json` returns one entry per product, each with its `offers`, and each offer with a `history` list of price points, newest first:
+
+```python
+history = %shopsavvy_history B0D1XD1ZV3 --days 90 --json
+for product in history["data"]:
+    for offer in product["offers"]:
+        for point in offer["history"]:
+            # currency is None on an archived point with no recorded currency;
+            # availability is None when it was not observed
+            print(offer["retailer"], point["timestamp"], point["price"], point["currency"], point["availability"])
+```
+
 ## Configuration
 
 Set your API key as an environment variable:
