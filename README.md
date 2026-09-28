@@ -31,10 +31,14 @@ pip install jupyter-shopsavvy
 
 | Command | Description |
 |---------|-------------|
-| `%shopsavvy_search <query>` | Search products by keyword |
-| `%shopsavvy_price <identifier>` | Compare prices across retailers |
-| `%shopsavvy_history <identifier>` | View price history |
-| `%shopsavvy_usage` | Check API usage |
+| `%shopsavvy_search <query>` | Search products by keyword (title, brand, barcode, ASIN) |
+| `%shopsavvy_price <identifier>` | Compare current prices across retailers, lowest first |
+| `%shopsavvy_history <identifier>` | Low / high / average price over a date range |
+| `%shopsavvy_usage` | Check your API usage |
+
+`<identifier>` can be a barcode (UPC/EAN/ISBN), Amazon ASIN, product URL, model number, or ShopSavvy product ID.
+
+To remove the commands again, run `%unload_ext jupyter_shopsavvy`.
 
 ## Options
 
@@ -51,13 +55,11 @@ pip install jupyter-shopsavvy
 
 ## JSON Output
 
-Add `--json` to any command to get raw JSON, then use it in your analysis:
+Add `--json` to `%shopsavvy_search`, `%shopsavvy_price`, or `%shopsavvy_history` to get the raw API response back as a Python dict you can keep working with:
 
 ```python
-import json
-
-# Capture JSON output
 result = %shopsavvy_search iPhone 16 --json --limit 5
+titles = [p["title"] for p in result["data"]]
 ```
 
 ## Configuration
