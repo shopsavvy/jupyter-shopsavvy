@@ -41,17 +41,6 @@ def _get_client() -> ShopSavvyDataAPI:
     return _client
 
 
-def _field(item: Any, name: str) -> Any:
-    """Read a field from an SDK model or a plain dict.
-
-    ``Offer.history`` entries are plain dicts in shopsavvy-sdk 1.1.0 and
-    ``PriceHistoryEntry`` models in later releases.
-    """
-    if isinstance(item, dict):
-        return item.get(name)
-    return getattr(item, name, None)
-
-
 def _money(price: Optional[float], currency: Optional[str]) -> str:
     """Format a price in its own currency.
 
@@ -168,15 +157,15 @@ class ShopSavvyMagics(Magics):
         if args.json:
             return result.model_dump(mode="json")
 
-        # The response is a list of products, each with offers, each offer
-        # carrying its own `history` of {timestamp, price, currency, availability}.
-        points: List[Dict[str, Any]] = []
-        for product in result.data:
-            for offer in _field(product, "offers") or []:
-                for h in _field(offer, "history") or []:
-                    price = _field(h, "price")
-                    if price is not None:
-                        points.append({"price": float(price), "currency": _field(h, "currency")})
+        # The response is one ProductWithPriceHistory per product, each with
+        # offers, each offer carrying its own `history` of PriceHistoryEntry
+        # points {timestamp, price, currency, availability}, newest first.
+        points: List[Dict[str, Any]] = [
+            {"price": point.price, "currency": point.currency}
+            for product in result.data
+            for offer in product.offers
+            for point in offer.history
+        ]
 
         if not points:
             print(f"No price history for '{args.identifier}'")

@@ -58,13 +58,16 @@ OFFERS = [
     },
 ]
 
+# Exact wire shape of an offer's `history`: newest point first; `availability`
+# is omitted when it was not observed; `currency` is null on an archived point
+# with no recorded currency.
 HISTORY = [
-    {"timestamp": "2026-08-01T00:00:00.000Z", "price": 79.99, "currency": "USD", "availability": "in"},
-    {"timestamp": "2026-08-15T00:00:00.000Z", "price": 64.99, "currency": "USD", "availability": "in"},
-    {"timestamp": "2026-09-01T00:00:00.000Z", "price": 58.86, "currency": "USD", "availability": "out"},
+    {"availability": "out", "price": 58.86, "currency": "USD", "timestamp": "2026-09-01T00:00:00.000Z"},
+    {"availability": "in", "price": 64.99, "currency": "USD", "timestamp": "2026-08-15T00:00:00.000Z"},
+    {"price": 79.99, "currency": None, "timestamp": "2026-08-01T00:00:00.000Z"},
 ]
 
-META = {"credits_used": 1, "credits_remaining": 999, "rate_limit_remaining": 59}
+META = {"request_id": "req-7f3c9a", "credits_used": 1, "credits_remaining": 999, "rate_limit_remaining": 59}
 
 
 def _search(request: httpx.Request) -> Dict[str, Any]:
@@ -83,8 +86,9 @@ def _offers(request: httpx.Request) -> Dict[str, Any]:
 
 
 def _history(request: httpx.Request) -> Dict[str, Any]:
-    # Same shape as /products/offers, with a `history` array on every offer.
-    offers = [{**OFFERS[1], "history": HISTORY}, {**OFFERS[0], "history": []}]
+    # One entry per product (same fields as /products/offers), each offer
+    # carrying its own `history` array; an offer with no recorded points has [].
+    offers = [{**OFFERS[1], "currency": "USD", "history": HISTORY}, {**OFFERS[0], "currency": "USD", "history": []}]
     return {"success": True, "data": [{**PRODUCT, "offers": offers}], "meta": META}
 
 
