@@ -8,15 +8,47 @@ version = "0.1.0"
 description = "Jupyter magic commands for ShopSavvy product search and price comparison"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
+authors = [
+    { name = "Monolith Technologies, Inc." },
+]
+keywords = ["jupyter", "ipython", "magic", "shopsavvy", "price-comparison", "shopping"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: IPython",
+    "Framework :: Jupyter",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = [
     "ipython>=7.0.0",
-    "shopsavvy-sdk>=1.0.0",
+    # search_products() first shipped in shopsavvy-sdk 1.0.3.
+    "shopsavvy-sdk>=1.0.3",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
 ]
 
 [project.urls]
 Homepage = "https://shopsavvy.com/integrations/jupyter"
+Documentation = "https://shopsavvy.com/data/documentation"
 Repository = "https://github.com/shopsavvy/jupyter-shopsavvy"
+Issues = "https://github.com/shopsavvy/jupyter-shopsavvy/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/jupyter_shopsavvy"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/jupyter_shopsavvy", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
